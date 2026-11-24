@@ -1,0 +1,386 @@
+-- ============================================================
+-- DATOS DE PRUEBA (FICTICIOS) · Registro de Estudiantes CEE
+-- Ejecutar DESPUÉS de BdD_DEFINITIVA_8.sql, sobre la misma base.
+-- 5 estudiantes con casos distintos, pensados para mostrar al
+-- docente: discapacidad, TEA, dificultad de aprendizaje, talento
+-- extraordinario y un caso combinado.
+-- ============================================================
+
+BEGIN;
+
+-- ------------------------------------------------------------
+-- ESTUDIANTE 1 · Discapacidad auditiva
+-- ------------------------------------------------------------
+INSERT INTO "Estudiante"
+    ("codigo_sie_cee","apellido_paterno","apellido_materno","nombre1","nombre2",
+     "pais_nacimiento","departamento_nacimiento","provincia_nacimiento","localidad_nacimiento",
+     "tipo_documento","numero_documento","complemento_documento","lugar_expedicion_documento",
+     "fecha_nacimiento","sexo","tiene_certificado_nacimiento")
+VALUES
+    ('CEE-2026-001','Mamani','Quispe','Ana','Belén',
+     'Bolivia','Oruro','Cercado','Oruro',
+     'Cedula de Identidad','9876543',NULL,'Oruro',
+     '2015-03-12','Femenino',FALSE);
+
+INSERT INTO "Domicilio"
+    ("id_estudiante","departamento","provincia","seccion_municipio","localidad_comunidad",
+     "zona_barrio_villa","avenida_calle","numero_vivienda","telefono","celular")
+SELECT id_estudiante,'Oruro','Cercado','Primera Sección','Oruro',
+       'San Felipe','Av. 6 de Agosto','245',NULL,'71234567'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-001';
+
+INSERT INTO "Idioma_y_Cultura" ("id_estudiante","id_idioma","nacion_o_pueblo","idioma_aprendido_ninez")
+SELECT e.id_estudiante, i.id_idioma, 'Ninguna', 'Castellano'
+FROM "Estudiante" e, "Idioma" i
+WHERE e.codigo_sie_cee='CEE-2026-001' AND i.nombre_idioma='Castellano';
+
+INSERT INTO "Grupo_Familiar" ("id_estudiante","otros_Familiares","otros_No_Familiares","familiar_con_ discapacidad")
+SELECT id_estudiante, FALSE, FALSE, FALSE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-001';
+
+INSERT INTO "Estudiante_Familia" ("id_familia","parentesco")
+SELECT gf.id_familia, 'Madre'
+FROM "Grupo_Familiar" gf JOIN "Estudiante" e ON e.id_estudiante=gf.id_estudiante
+WHERE e.codigo_sie_cee='CEE-2026-001';
+
+INSERT INTO "Estudiante_salud"
+    ("id_estudiante","seguro_salud","atencion_caja_seguro_de_salud","atencion_salud_publica")
+SELECT id_estudiante, TRUE, TRUE, FALSE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-001';
+
+INSERT INTO "Discapacidad"
+    ("id_estudiante","numero_carnet_codepedis_o_ibc","tipo_discapacidad","grado_discapacidad","origen_discapacidad")
+SELECT id_estudiante,'CD-00123','Auditiva','Moderado','Congenito'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-001';
+
+INSERT INTO "ACCESO_SERVICIOS_BASICOS"
+    ("id_estudiante","acceso_agua_canieria","acceso_bano","acceso_alcantarillado","acceso_energia_electrica","acceso_recojo_basura")
+SELECT id_estudiante, TRUE, TRUE, TRUE, TRUE, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-001';
+
+INSERT INTO "TECNOLOGIA_COMUNICACION"
+    ("id_estudiante","acceso_radio","acceso_televisor","acceso_telefono","acceso_celular","acceso_computadora")
+SELECT id_estudiante, TRUE, TRUE, FALSE, TRUE, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-001';
+
+INSERT INTO "ACCESO_INTERNET"
+    ("id_estudiante","acceso_vivienda","acceso_lugares_publicos","acceso_cee","acceso_telefono_celular","no_accede_internet","frecuencia_uso")
+SELECT id_estudiante, TRUE, FALSE, TRUE, TRUE, FALSE, 'Diaria'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-001';
+
+INSERT INTO "Inscripcion" ("id_estudiante","paralelo","nivel_primaria")
+SELECT id_estudiante,'A','3ro de Primaria'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-001';
+
+INSERT INTO "Estudiante_Servicio" ("id_estudiante","id_servicio")
+SELECT e.id_estudiante, s.id_servicio
+FROM "Estudiante" e, "Servicio_Multidisciplinario" s
+WHERE e.codigo_sie_cee='CEE-2026-001' AND s.nombre_servicio='Fonoaudiologia';
+
+INSERT INTO "Padre_Madre_Tutor"
+    ("Carnet de Identidad","apellido_paterno","apellido_materno","nombre","fecha_nacimiento","ocupacion_laboral","grado_instruccion","parentesco","tipo_convivencia")
+VALUES ('7000001','Mamani','Choque','Rosa','1988-06-20','Comerciante','Secundaria','Madre','Vive con el estudiante');
+
+INSERT INTO "Estudiante_Tutor" ("id_estudiante","id_padre_madre_tutor")
+SELECT e.id_estudiante, t.id_padre_madre_tutor
+FROM "Estudiante" e, "Padre_Madre_Tutor" t
+WHERE e.codigo_sie_cee='CEE-2026-001' AND t.nombre='Rosa' AND t.apellido_paterno='Mamani';
+
+
+-- ------------------------------------------------------------
+-- ESTUDIANTE 2 · TEA (Trastorno del Espectro Autista)
+-- ------------------------------------------------------------
+INSERT INTO "Estudiante"
+    ("codigo_sie_cee","apellido_paterno","apellido_materno","nombre1","nombre2",
+     "pais_nacimiento","departamento_nacimiento","provincia_nacimiento","localidad_nacimiento",
+     "tipo_documento","numero_documento","lugar_expedicion_documento",
+     "fecha_nacimiento","sexo","tiene_certificado_nacimiento")
+VALUES
+    ('CEE-2026-002','Choque','Fernandez','Marco','Antonio',
+     'Bolivia','Oruro','Cercado','Oruro',
+     'Cedula de Identidad','9876544','Oruro',
+     '2017-08-05','Masculino',FALSE);
+
+INSERT INTO "Domicilio"
+    ("id_estudiante","departamento","provincia","seccion_municipio","localidad_comunidad",
+     "zona_barrio_villa","avenida_calle","celular")
+SELECT id_estudiante,'Oruro','Cercado','Primera Sección','Oruro',
+       'Vinto','Calle Bolivar','72345678'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-002';
+
+INSERT INTO "Grupo_Familiar" ("id_estudiante","otros_Familiares","otros_No_Familiares","familiar_con_ discapacidad")
+SELECT id_estudiante, TRUE, FALSE, FALSE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-002';
+
+INSERT INTO "Estudiante_Familia" ("id_familia","parentesco")
+SELECT gf.id_familia, 'Padre'
+FROM "Grupo_Familiar" gf JOIN "Estudiante" e ON e.id_estudiante=gf.id_estudiante
+WHERE e.codigo_sie_cee='CEE-2026-002';
+
+INSERT INTO "Estudiante_salud" ("id_estudiante","seguro_salud","atencion_salud_publica")
+SELECT id_estudiante, FALSE, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-002';
+
+INSERT INTO "TEA" ("id_estudiante","tiene_TEA","tipo_tea")
+SELECT id_estudiante, TRUE, 'Nivel 1 - Requiere apoyo'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-002';
+
+INSERT INTO "ACCESO_SERVICIOS_BASICOS"
+    ("id_estudiante","acceso_agua_canieria","acceso_bano","acceso_alcantarillado","acceso_energia_electrica","acceso_recojo_basura")
+SELECT id_estudiante, TRUE, TRUE, FALSE, TRUE, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-002';
+
+INSERT INTO "TECNOLOGIA_COMUNICACION"
+    ("id_estudiante","acceso_radio","acceso_televisor","acceso_celular","acceso_computadora")
+SELECT id_estudiante, TRUE, TRUE, TRUE, FALSE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-002';
+
+INSERT INTO "ACCESO_INTERNET" ("id_estudiante","no_accede_internet")
+SELECT id_estudiante, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-002';
+
+INSERT INTO "Inscripcion" ("id_estudiante","paralelo","nivel_inicial","atencion_temprana")
+SELECT id_estudiante,'B','Inicial en Familia Comunitaria',TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-002';
+
+INSERT INTO "Estudiante_Servicio" ("id_estudiante","id_servicio")
+SELECT e.id_estudiante, s.id_servicio
+FROM "Estudiante" e, "Servicio_Multidisciplinario" s
+WHERE e.codigo_sie_cee='CEE-2026-002' AND s.nombre_servicio='Psicologia';
+
+INSERT INTO "Padre_Madre_Tutor"
+    ("Carnet de Identidad","apellido_paterno","apellido_materno","nombre","fecha_nacimiento","ocupacion_laboral","grado_instruccion","parentesco","tipo_convivencia")
+VALUES ('7000002','Choque','Vargas','Julio','1985-02-14','Chofer','Primaria','Padre','Vive con el estudiante');
+
+INSERT INTO "Estudiante_Tutor" ("id_estudiante","id_padre_madre_tutor")
+SELECT e.id_estudiante, t.id_padre_madre_tutor
+FROM "Estudiante" e, "Padre_Madre_Tutor" t
+WHERE e.codigo_sie_cee='CEE-2026-002' AND t.nombre='Julio' AND t.apellido_paterno='Choque';
+
+
+-- ------------------------------------------------------------
+-- ESTUDIANTE 3 · Dificultad de aprendizaje
+-- ------------------------------------------------------------
+INSERT INTO "Estudiante"
+    ("codigo_sie_cee","apellido_paterno","apellido_materno","nombre1",
+     "pais_nacimiento","departamento_nacimiento","provincia_nacimiento","localidad_nacimiento",
+     "tipo_documento","numero_documento","lugar_expedicion_documento",
+     "fecha_nacimiento","sexo","tiene_certificado_nacimiento")
+VALUES
+    ('CEE-2026-003','Condori','Ticona','Valeria',
+     'Bolivia','Oruro','Cercado','Oruro',
+     'Cedula de Identidad','9876545','Oruro',
+     '2014-11-22','Femenino',FALSE);
+
+INSERT INTO "Domicilio"
+    ("id_estudiante","departamento","provincia","seccion_municipio","localidad_comunidad",
+     "zona_barrio_villa","avenida_calle","celular")
+SELECT id_estudiante,'Oruro','Cercado','Primera Sección','Oruro',
+       'Villa Ferroviaria','Calle Junin','73456789'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-003';
+
+INSERT INTO "Grupo_Familiar" ("id_estudiante","familiar_con_ discapacidad")
+SELECT id_estudiante, FALSE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-003';
+
+INSERT INTO "Estudiante_Familia" ("id_familia","parentesco")
+SELECT gf.id_familia, 'Madre'
+FROM "Grupo_Familiar" gf JOIN "Estudiante" e ON e.id_estudiante=gf.id_estudiante
+WHERE e.codigo_sie_cee='CEE-2026-003';
+
+INSERT INTO "Estudiante_salud" ("id_estudiante","seguro_salud")
+SELECT id_estudiante, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-003';
+
+INSERT INTO "DIFICULTAD_APRENDIZAJE"
+    ("id_estudiante","tiene_diagnostico","tiene_informe_pedagogico","modalidad_directa",
+     "area_lectura_escritura","area_calculo_matematico")
+SELECT id_estudiante, TRUE, TRUE, TRUE, TRUE, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-003';
+
+INSERT INTO "ACCESO_SERVICIOS_BASICOS"
+    ("id_estudiante","acceso_agua_canieria","acceso_bano","acceso_alcantarillado","acceso_energia_electrica","acceso_recojo_basura")
+SELECT id_estudiante, TRUE, TRUE, TRUE, TRUE, FALSE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-003';
+
+INSERT INTO "TECNOLOGIA_COMUNICACION" ("id_estudiante","acceso_televisor","acceso_celular")
+SELECT id_estudiante, TRUE, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-003';
+
+INSERT INTO "ACCESO_INTERNET" ("id_estudiante","acceso_vivienda","no_accede_internet","frecuencia_uso")
+SELECT id_estudiante, TRUE, FALSE, 'Ocasional'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-003';
+
+INSERT INTO "Inscripcion" ("id_estudiante","paralelo","nivel_primaria")
+SELECT id_estudiante,'A','5to de Primaria'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-003';
+
+INSERT INTO "Estudiante_Servicio" ("id_estudiante","id_servicio")
+SELECT e.id_estudiante, s.id_servicio
+FROM "Estudiante" e, "Servicio_Multidisciplinario" s
+WHERE e.codigo_sie_cee='CEE-2026-003' AND s.nombre_servicio='Psicopedagogia';
+
+INSERT INTO "Padre_Madre_Tutor"
+    ("Carnet de Identidad","apellido_paterno","apellido_materno","nombre","fecha_nacimiento","ocupacion_laboral","grado_instruccion","parentesco","tipo_convivencia")
+VALUES ('7000003','Condori','Paredes','Silvia','1990-09-30','Enfermera','Tecnico Superior','Madre','Vive con el estudiante');
+
+INSERT INTO "Estudiante_Tutor" ("id_estudiante","id_padre_madre_tutor")
+SELECT e.id_estudiante, t.id_padre_madre_tutor
+FROM "Estudiante" e, "Padre_Madre_Tutor" t
+WHERE e.codigo_sie_cee='CEE-2026-003' AND t.nombre='Silvia' AND t.apellido_paterno='Condori';
+
+
+-- ------------------------------------------------------------
+-- ESTUDIANTE 4 · Talento extraordinario
+-- ------------------------------------------------------------
+INSERT INTO "Estudiante"
+    ("codigo_sie_cee","apellido_paterno","apellido_materno","nombre1",
+     "pais_nacimiento","departamento_nacimiento","provincia_nacimiento","localidad_nacimiento",
+     "tipo_documento","numero_documento","lugar_expedicion_documento",
+     "fecha_nacimiento","sexo","tiene_certificado_nacimiento")
+VALUES
+    ('CEE-2026-004','Flores','Rojas','Diego',
+     'Bolivia','Oruro','Cercado','Oruro',
+     'Cedula de Identidad','9876546','Oruro',
+     '2013-01-17','Masculino',FALSE);
+
+INSERT INTO "Domicilio"
+    ("id_estudiante","departamento","provincia","seccion_municipio","localidad_comunidad",
+     "zona_barrio_villa","avenida_calle","celular")
+SELECT id_estudiante,'Oruro','Cercado','Primera Sección','Oruro',
+       'La Tetilla','Av. Circunvalacion','74567890'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-004';
+
+INSERT INTO "Grupo_Familiar" ("id_estudiante","familiar_con_ discapacidad")
+SELECT id_estudiante, FALSE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-004';
+
+INSERT INTO "Estudiante_Familia" ("id_familia","parentesco")
+SELECT gf.id_familia, 'Padre'
+FROM "Grupo_Familiar" gf JOIN "Estudiante" e ON e.id_estudiante=gf.id_estudiante
+WHERE e.codigo_sie_cee='CEE-2026-004';
+
+INSERT INTO "Estudiante_salud" ("id_estudiante","seguro_salud")
+SELECT id_estudiante, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-004';
+
+INSERT INTO "TALENTO_EXTRAORDINARIO"
+    ("id_estudiante","talento_extraordinario","tipo_talento","coeficiente_intelectual",
+     "talento_cientifico_tecnologico","modalidad_directa","modalidad_directa_tutorias")
+SELECT id_estudiante, TRUE, 'Cientifico-Tecnologico', 132, TRUE, TRUE, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-004';
+
+INSERT INTO "ACCESO_SERVICIOS_BASICOS"
+    ("id_estudiante","acceso_agua_canieria","acceso_bano","acceso_alcantarillado","acceso_energia_electrica","acceso_recojo_basura")
+SELECT id_estudiante, TRUE, TRUE, TRUE, TRUE, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-004';
+
+INSERT INTO "TECNOLOGIA_COMUNICACION"
+    ("id_estudiante","acceso_televisor","acceso_celular","acceso_computadora")
+SELECT id_estudiante, TRUE, TRUE, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-004';
+
+INSERT INTO "ACCESO_INTERNET" ("id_estudiante","acceso_vivienda","no_accede_internet","frecuencia_uso")
+SELECT id_estudiante, TRUE, FALSE, 'Diaria'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-004';
+
+INSERT INTO "Inscripcion" ("id_estudiante","paralelo","nivel_primaria")
+SELECT id_estudiante,'A','6to de Primaria'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-004';
+
+INSERT INTO "Estudiante_Servicio" ("id_estudiante","id_servicio")
+SELECT e.id_estudiante, s.id_servicio
+FROM "Estudiante" e, "Servicio_Multidisciplinario" s
+WHERE e.codigo_sie_cee='CEE-2026-004' AND s.nombre_servicio='Trabajo Social';
+
+INSERT INTO "Padre_Madre_Tutor"
+    ("Carnet de Identidad","apellido_paterno","apellido_materno","nombre","fecha_nacimiento","ocupacion_laboral","grado_instruccion","parentesco","tipo_convivencia")
+VALUES ('7000004','Flores','Mendoza','Ramiro','1982-05-08','Docente','Licenciatura','Padre','Vive con el estudiante');
+
+INSERT INTO "Estudiante_Tutor" ("id_estudiante","id_padre_madre_tutor")
+SELECT e.id_estudiante, t.id_padre_madre_tutor
+FROM "Estudiante" e, "Padre_Madre_Tutor" t
+WHERE e.codigo_sie_cee='CEE-2026-004' AND t.nombre='Ramiro' AND t.apellido_paterno='Flores';
+
+
+-- ------------------------------------------------------------
+-- ESTUDIANTE 5 · Discapacidad fisica + dificultad de aprendizaje
+-- ------------------------------------------------------------
+INSERT INTO "Estudiante"
+    ("codigo_sie_cee","apellido_paterno","apellido_materno","nombre1",
+     "pais_nacimiento","departamento_nacimiento","provincia_nacimiento","localidad_nacimiento",
+     "tipo_documento","numero_documento","lugar_expedicion_documento",
+     "fecha_nacimiento","sexo","tiene_certificado_nacimiento")
+VALUES
+    ('CEE-2026-005','Vargas','Huanca','Camila',
+     'Bolivia','Oruro','Poopo','Poopo',
+     'Cedula de Identidad','9876547','Oruro',
+     '2016-04-09','Femenino',FALSE);
+
+INSERT INTO "Domicilio"
+    ("id_estudiante","departamento","provincia","seccion_municipio","localidad_comunidad",
+     "zona_barrio_villa","avenida_calle","celular","direccion_procedencia_Centro_de_ Acogida_u_otro")
+SELECT id_estudiante,'Oruro','Poopo','Primera Sección','Poopo',
+       'Central','Calle Sucre','75678901','Vive con abuelos maternos'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-005';
+
+INSERT INTO "Grupo_Familiar" ("id_estudiante","otros_Familiares","familiar_con_ discapacidad")
+SELECT id_estudiante, TRUE, FALSE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-005';
+
+INSERT INTO "Estudiante_Familia" ("id_familia","parentesco")
+SELECT gf.id_familia, 'Abuela'
+FROM "Grupo_Familiar" gf JOIN "Estudiante" e ON e.id_estudiante=gf.id_estudiante
+WHERE e.codigo_sie_cee='CEE-2026-005';
+
+INSERT INTO "Estudiante_salud" ("id_estudiante","seguro_salud","atencion_salud_publica")
+SELECT id_estudiante, FALSE, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-005';
+
+INSERT INTO "Discapacidad"
+    ("id_estudiante","tipo_discapacidad","grado_discapacidad","origen_discapacidad")
+SELECT id_estudiante,'Fisica-Motora','Leve','Adquirido'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-005';
+
+INSERT INTO "DIFICULTAD_APRENDIZAJE"
+    ("id_estudiante","tiene_diagnostico","area_razonamiento_verbal_logico","modalidad_indirecta","apoyo_tecnico_pedagogico")
+SELECT id_estudiante, TRUE, TRUE, TRUE, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-005';
+
+INSERT INTO "ACCESO_SERVICIOS_BASICOS"
+    ("id_estudiante","acceso_agua_canieria","acceso_bano","acceso_alcantarillado","acceso_energia_electrica","acceso_recojo_basura")
+SELECT id_estudiante, TRUE, TRUE, FALSE, TRUE, FALSE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-005';
+
+INSERT INTO "TECNOLOGIA_COMUNICACION" ("id_estudiante","acceso_radio","acceso_celular")
+SELECT id_estudiante, TRUE, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-005';
+
+INSERT INTO "ACCESO_INTERNET" ("id_estudiante","no_accede_internet")
+SELECT id_estudiante, TRUE
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-005';
+
+INSERT INTO "Inscripcion" ("id_estudiante","paralelo","nivel_primaria")
+SELECT id_estudiante,'Unico','2do de Primaria'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-005';
+
+INSERT INTO "Modalidad_indirecta"
+    ("id_estudiante","estudiante_discapacidad","estudiante_dificultad_aprendizaje","area_nivel","grado","nombre_institucion")
+SELECT id_estudiante, TRUE, TRUE,'Primaria Comunitaria Vocacional','2do','Unidad Educativa Poopo'
+FROM "Estudiante" WHERE codigo_sie_cee='CEE-2026-005';
+
+INSERT INTO "Estudiante_Servicio" ("id_estudiante","id_servicio")
+SELECT e.id_estudiante, s.id_servicio
+FROM "Estudiante" e, "Servicio_Multidisciplinario" s
+WHERE e.codigo_sie_cee='CEE-2026-005' AND s.nombre_servicio='Fisioterapia';
+
+INSERT INTO "Padre_Madre_Tutor"
+    ("Carnet de Identidad","apellido_paterno","apellido_materno","nombre","fecha_nacimiento","ocupacion_laboral","grado_instruccion","parentesco","tipo_convivencia")
+VALUES ('7000005','Huanca','Colque','Feliciana','1965-12-01','Agricultora','Ninguno','Abuela','Vive con el estudiante');
+
+INSERT INTO "Estudiante_Tutor" ("id_estudiante","id_padre_madre_tutor")
+SELECT e.id_estudiante, t.id_padre_madre_tutor
+FROM "Estudiante" e, "Padre_Madre_Tutor" t
+WHERE e.codigo_sie_cee='CEE-2026-005' AND t.nombre='Feliciana' AND t.apellido_paterno='Huanca';
+
+COMMIT;

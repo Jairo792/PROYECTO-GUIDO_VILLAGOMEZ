@@ -1,0 +1,146 @@
+===============================================================
+REGISTRO DE ESTUDIANTES · EDUCACIÓN ESPECIAL
+GUÍA DE INSTALACIÓN Y EJECUCIÓN EN WINDOWS
+==========================================
+
+---
+
+## PASO 1 · INSTALAR PROGRAMAS
+
+Instalar los siguientes programas antes de ejecutar el proyecto:
+
+1. Node.js (LTS)
+
+   Descargar desde:
+
+   https://nodejs.org
+
+   Instalar con las opciones predeterminadas.
+
+2. PostgreSQL
+
+   Descargar desde:
+
+   https://www.postgresql.org/download
+
+   Durante la instalación se solicitará una contraseña para el
+   usuario "postgres".
+
+   GUARDAR ESTA CONTRASEÑA, ya que será necesaria durante la
+   configuración del proyecto.
+
+---
+
+## PASO 2 · DESCOMPRIMIR EL PROYECTO
+
+1. Hacer clic derecho sobre el archivo .zip.
+
+2. Seleccionar:
+
+   ```
+   "Extraer todo..."
+   ```
+
+3. Elegir una ubicación para el proyecto.
+
+   Por ejemplo:
+
+   ```
+   C:\ProyectoDiseno_SEM_2_2026
+   ```
+
+---
+
+## PASO 3 · ABRIR LA TERMINAL
+
+Abrir PowerShell y entrar a la carpeta "programa".
+
+Ejemplo:
+
+```
+   cd C:\ProyectoDiseno_SEM_2_2026\programa
+```
+
+---
+
+## PASO 4 · EJECUTAR EL INSTALADOR
+
+Ejecutar:
+
+```
+   node setup.js
+```
+
+---
+
+## PASO 5 · CONFIGURAR POSTGRESQL
+
+La primera vez que se ejecute el instalador, aparecerán las
+siguientes preguntas:
+
+```
+   Host de PostgreSQL [localhost]:
+   Puerto [5432]:
+   Usuario [postgres]:
+   Contraseña del usuario postgres:
+   Nombre de la base de datos [bdd_definitiva]:
+   Puerto del backend [4000]:
+```
+
+Presionar ENTER para utilizar los valores predeterminados.
+
+En "Contraseña del usuario postgres" introducir la contraseña
+configurada durante la instalación de PostgreSQL.
+
+---
+
+## PASO 6 · INSTALACIÓN AUTOMÁTICA
+
+El instalador realizará automáticamente:
+
+• Instalación de dependencias del backend.
+• Instalación de dependencias del frontend.
+• Creación de la base de datos "bdd_definitiva", si no existe.
+• Carga del esquema desde "BdD_DEFINITIVA_8.sql", si es necesario.
+• Inicio del backend.
+• Inicio del frontend.
+
+---
+
+## PASO 7 · ABRIR EL SISTEMA
+
+Cuando termine la instalación, abrir un navegador y entrar a:
+
+```
+   http://localhost:5173
+```
+
+---
+
+## CREDENCIALES DE ACCESO
+
+Usuario      Contraseña        Rol
+
+---
+
+jairo        Flores2026        ADMINISTRADOR
+mauricio     Alanes2026        SECRETARIA
+rodrigo      Juaniquina2026    TUTOR
+
+---
+
+## DETENER EL SISTEMA
+
+Para detener el sistema, presionar:
+
+```
+   Ctrl + C
+```
+
+en la terminal donde se ejecutó:
+
+```
+   node setup.js
+```
+
+===============================================================
