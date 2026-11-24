@@ -140,7 +140,46 @@ proyecto ocupa pocos MB.
 
 ---
 
-## 7. Archivos que conviene mantener actualizados
+## 7. Trabajo en ramas con varios desarrolladores
+
+Cada persona clona el repositorio y crea su rama:
+
+```bash
+git clone https://github.com/USUARIO/NOMBRE_REPO.git
+cd NOMBRE_REPO
+git checkout -b mi-rama
+
+# ... cambios ...
+
+git add .
+git commit -m "Descripción del cambio"
+git push -u origin mi-rama
+```
+
+Luego abre un Pull Request hacia `main`.
+
+### Lo que hay que tener en cuenta
+
+- **La base de datos es local de cada uno.** La rama no incluye datos ni
+  contraseñas; el `.env` está ignorado. Cada amigo ejecuta `node setup.js` en su
+  Windows y obtiene el mismo esquema, con sus propios datos.
+- **Antes de empezar**, actualiza tu rama:
+  `git checkout main && git pull && git checkout mi-rama && git rebase main`.
+- **Si una rama cambia el esquema**, actualiza `programa/BdD_DEFINITIVA_8.sql`
+  (o agrega una migración) y avisa al equipo. Los demás deben recargar su base
+  con `node reset.js` o aplicar la migración; cambiar de rama no actualiza
+  PostgreSQL solo.
+- **Los usuarios del sistema están en memoria**, no en la base. Los tres
+  usuarios de prueba se recrean al arrancar, pero los creados desde la web se
+  pierden al reiniciar el backend.
+- **No subas** `backend/.env` ni `backend/backups/`: ya están en `.gitignore`.
+- Las pruebas E2E (`tests/e2e/formulario.e2e.mjs`) usan Chrome y rutas de Linux;
+  en Windows pueden requerir adaptación. Las pruebas del backend
+  (`cd programa/backend && npm test`) funcionan igual.
+
+---
+
+## 8. Archivos que conviene mantener actualizados
 
 - `README.md`: instrucciones generales.
 - `BASE_DE_DATOS.md`: instalación de PostgreSQL y esquema.

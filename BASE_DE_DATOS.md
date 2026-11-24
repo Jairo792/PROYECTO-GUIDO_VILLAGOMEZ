@@ -210,3 +210,43 @@ node scripts/restore.js backup-20260101-120000.json --si --clave=MI_CLAVE
 | El frontend no carga datos | Comprueba `curl http://localhost:4000/api/health`. |
 | El login se cierra solo tras reiniciar | Falta `JWT_SECRET` fijo en `.env`. |
 | `psql` no se reconoce en Windows | Agrega `C:\Program Files\PostgreSQL\<versión>\bin` al `PATH`. |
+
+---
+
+## 9. Windows y trabajo en equipo
+
+### Cada desarrollador tiene su propia base
+
+El repositorio guarda **el esquema**, no los datos ni las contraseñas. Al
+clonar el proyecto, cada persona ejecuta `node setup.js` en su computadora y
+obtiene una base `bdd_definitiva` **local, con las mismas 27 tablas**, pero con
+sus propios datos.
+
+- Funciona igual en Windows, Linux y macOS.
+- No hace falta tener `psql` en el `PATH`: `setup.js` usa el driver `pg` de
+  Node, no el cliente de PostgreSQL.
+- `programa/control.sh`, `programa/alternar.sh` y `programa/fpjj_tray.py` son
+  utilidades de Linux/GNOME. En Windows se ignoran; se arranca con
+  `node setup.js` o con `npm run dev` en backend y frontend.
+
+### Si necesitan compartir los mismos datos
+
+Hay tres opciones:
+
+1. **Base local por persona (recomendada para programar).** Cada uno prueba sin
+   pisar los datos de los demás. Para tener datos de ejemplo:
+   `psql -d bdd_definitiva -f datos.sql.txt`.
+2. **Una sola computadora como servidor.** Esa máquina ejecuta PostgreSQL,
+   backend y frontend. Los demás solo abren `http://IP:5173` en el navegador
+   (ver `programa/RED_LOCAL.md`). Todos ven los mismos datos, pero no ejecutan
+   su propio backend.
+3. **PostgreSQL remoto compartido.** Todos configuran en su `.env` el host, el
+   puerto y el usuario del servidor común. Sirve para pruebas de equipo, pero
+   requiere abrir el puerto 5432, crear un usuario con contraseña y **no subir
+   ese `.env`**. Para producción se recomienda TLS y una base por entorno.
+
+> Si una rama cambia el esquema, hay que actualizar
+> `programa/BdD_DEFINITIVA_8.sql` (o agregar una migración) y avisar al equipo.
+> Cambiar de rama **no cambia la base de datos automáticamente**: hay que
+> recargarla con `node reset.js` (borra datos) o aplicar la migración.
+
