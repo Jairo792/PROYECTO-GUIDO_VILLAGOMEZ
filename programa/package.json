@@ -1,0 +1,10 @@
+{
+  "name": "cee-setup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Instalador y arrancador automático del sistema de registro de estudiantes",
+  "scripts": {
+    "start": "node setup.js",
+    "reset": "node reset.js"
+  }
+}

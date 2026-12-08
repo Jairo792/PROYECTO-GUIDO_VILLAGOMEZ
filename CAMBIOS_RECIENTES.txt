@@ -1,0 +1,43 @@
+CAMBIOS RECIENTES · FPJJ Seguimiento (Noviembre 2026)
+=====================================================
+
+1) Aprobación de inscripción y admisión a grado/paralelo
+   - Toda inscripción registrada por secretaría queda PENDIENTE.
+   - Solo el director de la unidad (usuario con rol ADMINISTRADOR, p. ej. "jairo")
+     puede aprobarla o rechazarla, desde el menú "Admisiones" o desde la ficha
+     del estudiante.
+   - Se guarda quién aprobó y la fecha. Si el estudiante cambia de curso,
+     la admisión vuelve a quedar pendiente.
+
+2) Eliminación de estudiantes
+   - El botón "Eliminar" solo lo ve el director.
+   - El servidor también lo exige: secretaría/tutor reciben 403.
+
+3) Validaciones de datos
+   - Código SIE CEE: máximo 8 dígitos (los códigos antiguos con letras se conservan).
+   - Carnet del tutor y número de documento: máximo 9 dígitos.
+   - Complemento del documento / complemento CI: máximo 2 caracteres.
+   - No se permiten números negativos.
+   - Los nombres solo admiten letras, espacios, puntos, apóstrofes y guiones.
+   - Las advertencias aparecen en rojo debajo de cada campo y el servidor
+     rechaza el guardado con un mensaje claro.
+
+4) Red local / ícono de la bandeja
+   - La URL de red se actualiza automáticamente cuando cambia la IP (Wi-Fi,
+     hotspot, etc.) y ya no muestra direcciones de Docker.
+
+Cómo usar este paquete
+----------------------
+1. Descomprimir.
+2. Abrir una terminal en FPJJ/programa.
+3. Ejecutar:  node setup.js
+   (instala dependencias, prepara PostgreSQL y arranca el sistema)
+4. Abrir:    http://localhost:5173
+
+Usuarios de prueba:
+   jairo     / Flores2026       (ADMINISTRADOR · director de la unidad)
+   mauricio  / Alanes2026       (SECRETARIA)
+   rodrigo   / Juaniquina2026   (TUTOR)
+
+Nota: el archivo backend/.env no se incluye (contiene credenciales).
+El instalador volverá a solicitarlas.
